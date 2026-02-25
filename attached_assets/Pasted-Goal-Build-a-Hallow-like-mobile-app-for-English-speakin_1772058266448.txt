@@ -1,0 +1,123 @@
+Goal
+
+Build a Hallow-like mobile app for English-speaking Orthodox Christians focused on guided audio prayer sessions and plans (habit-building), with optional sleep content and light community features. The “product” is the guided experience, not a giant prayer text library.
+
+Core UX (Hallow-like)
+
+Audio-first, guided sessions.
+
+Simple categories (Pray, Sleep, Plans).
+
+Personalized session lengths (3/5/10/15/30 min).
+
+Save favorites, continue where left off.
+
+Reminders + optional streaks.
+
+Offline downloads.
+
+Session Template (repeatable)
+
+Every session follows this structure:
+
+Settle (20–40s): calm, reverent grounding (“stand before God” tone).
+
+Invocation (10–20s): short Orthodox invocation (e.g., Jesus Prayer).
+
+Guided prayer/reflection (2–10m): short teaching + prompts (Orthodox tone; avoid therapy/self-help language).
+
+Silence / repetition (30–120s): timed Jesus Prayer or quiet.
+
+Closing (10–20s): short doxology + “through the prayers of…”
+
+This template enables mass production by swapping the middle section.
+
+MVP Content Strategy (don’t require thousands of texts)
+
+Create original guided sessions inspired by Orthodox themes. Use minimal quoted text; mostly your own writing + audio. Don’t block launch on a huge prayer library.
+
+MVP Library: First 100 sessions (enough to launch)
+
+Create 6 shelves:
+
+A) Beginner Basics (20)
+
+How to pray, prayer corner habit, short morning/evening rules, dealing with distraction/dryness.
+
+B) Jesus Prayer (25)
+
+Timed sessions (3/5/10/15), with counters (50/100), targeted themes: anxiety, anger, shame, distraction, sleep.
+
+C) Psalms as Prayer (15)
+
+Sessions built around a psalm theme (repentance/trust/protection), “one psalm a day” habit.
+
+D) Peace + Strength (15)
+
+Fear, worry, loneliness, overwhelm, patience, gratitude, self-control.
+
+E) Repentance + Healing (15)
+
+Forgiveness, softening the heart, temptation, restarting after falling, confession prep (multi-part).
+
+F) Feasts / Seasons (10)
+
+Great Lent starter content, Holy Week watchfulness, Pascha joy, Nativity humility.
+
+Each session should exist in multiple durations (3/5/10/15).
+
+Plans (habit programs)
+
+“7-Day Beginner Prayer Rule”
+
+“30 Days of the Jesus Prayer”
+
+“Great Lent Journey” (daily short session)
+
+Optional: Nativity Fast / Holy Week / Bright Week plans.
+
+Plans are “one session per day”, with progress tracking.
+
+Key Differentiators for Orthodox audience
+
+Keep tone reverent; avoid overly “self-improvement / therapy” vocabulary.
+
+Optional streaks (don’t force gamification).
+
+Include name commemorations feature (for health / for repose) that inserts names into short prayers.
+
+Add Rule Builder later (or v1): user builds a “morning rule / evening rule / travel rule” with toggles + Jesus Prayer counter.
+
+App Navigation (suggested tabs)
+
+Home: “Pray now (5 min)”, continue session, today’s plan, quick sleep session.
+
+Pray: categories + search + favorites.
+
+Sleep: bedtime prayers, calming Jesus Prayer, Psalm 90/91 style sessions.
+
+Plans: programs + challenges.
+
+Community (optional): private groups only (family/parish), share intentions (no leaderboards).
+
+Profile: reminders, streak toggle, downloads, settings.
+
+Audio Production Approach
+
+Fastest: single narrator (consistent intros/outros) + batch recording.
+
+Optional: TTS for MVP, replace later with human voices.
+
+Upgrade: multiple narrators (“choose a guide”).
+
+Data Objects Needed
+
+Session: id, title, description, category, tags, durations available, audio files per duration, narrator, background audio option.
+
+Plan: id, title, length (days), list of daily session ids, progress state.
+
+User: favorites, reminders, streak enabled flag, downloads list, plan progress.
+
+Intentions: “health” names list, “repose” names list.
+
+Outcome

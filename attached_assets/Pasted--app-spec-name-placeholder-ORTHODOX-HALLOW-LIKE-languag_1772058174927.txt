@@ -1,0 +1,1205 @@
+{
+  "app_spec": {
+    "name_placeholder": "ORTHODOX HALLOW-LIKE",
+    "language": "en",
+    "tone": {
+      "style": "reverent, simple, Orthodox",
+      "avoid_words": ["mindfulness", "manifest", "universe", "vibes", "self-optimization", "therapy-speak"]
+    },
+    "core_tabs": ["Home", "Pray", "Sleep", "Plans", "Profile"],
+    "session_template": [
+      {"step": 1, "name": "Settle", "duration_seconds": "20-40", "notes": "Quiet reverent grounding; invite stillness."},
+      {"step": 2, "name": "Invocation", "duration_seconds": "10-20", "notes": "Short Orthodox invocation (e.g., Jesus Prayer)."},
+      {"step": 3, "name": "Guided Prayer/Reflection", "duration_minutes": "2-10", "notes": "Short teaching + prompts; Orthodox framing; minimal quotation."},
+      {"step": 4, "name": "Silence/Repetition", "duration_seconds": "30-120", "notes": "Timed Jesus Prayer or silence."},
+      {"step": 5, "name": "Closing", "duration_seconds": "10-20", "notes": "Short doxology + 'through the prayers of...'."}
+    ],
+    "durations_available_minutes": [3, 5, 10, 15],
+    "background_audio_options": ["Silence (default)", "Soft chant bed", "Church ambience (subtle)"],
+    "features_mvp": [
+      "Audio-guided sessions with multiple durations",
+      "Categories + search + favorites",
+      "Plans (one session/day) + progress tracking",
+      "Reminders",
+      "Optional streaks (off by default)",
+      "Offline downloads"
+    ],
+    "features_v1_plus": [
+      "Rule Builder (Morning/Evening/Travel rules)",
+      "Jesus Prayer counter (50/100/200)",
+      "Name commemorations (health/repose lists) + generated commemoration prayer",
+      "Private groups (family/parish) + shared intentions"
+    ],
+    "data_models": {
+      "session": ["id", "title", "description", "category", "tags", "durations", "structure_profile", "narrator_options"],
+      "plan": ["id", "title", "days", "daily_session_ids", "description", "tags"],
+      "user": ["favorites", "reminders", "downloads", "streak_enabled", "plan_progress"],
+      "intentions": ["health_names", "repose_names"]
+    }
+  },
+  "plans": [
+    {
+      "id": "plan_beginner_7",
+      "title": "7 Days: Beginner Orthodox Prayer",
+      "days": 7,
+      "description": "A gentle first week: short morning and evening, plus simple guidance for attention and consistency.",
+      "tags": ["beginner", "habit"],
+      "daily_session_ids": ["bb01", "bb02", "bb03", "bb04", "bb05", "bb06", "bb07"]
+    },
+    {
+      "id": "plan_jesus_30",
+      "title": "30 Days: The Jesus Prayer",
+      "days": 30,
+      "description": "Daily guided Jesus Prayer in gradually deepening themes: attention, humility, peace, repentance, endurance.",
+      "tags": ["jesus-prayer", "habit"],
+      "daily_session_ids": [
+        "jp01","jp02","jp03","jp04","jp05","jp06","jp07","jp08","jp09","jp10",
+        "jp11","jp12","jp13","jp14","jp15","jp16","jp17","jp18","jp19","jp20",
+        "jp21","jp22","jp23","jp24","jp25","jp01","jp02","jp03","jp04","jp05"
+      ]
+    },
+    {
+      "id": "plan_lent_21",
+      "title": "21 Days: Great Lent Starter Journey",
+      "days": 21,
+      "description": "A practical on-ramp into Lent: watchfulness, repentance, mercy, forgiveness, steadiness.",
+      "tags": ["lent", "seasonal"],
+      "daily_session_ids": [
+        "fs01","fs02","fs03","rh01","rh02","rh03","rh04",
+        "ps01","ps02","ps03","ps04","ps05","ps06",
+        "jp11","jp12","jp13","jp14","jp15",
+        "bb12","bb13","bb14","rh11"
+      ]
+    },
+    {
+      "id": "plan_sleep_10",
+      "title": "10 Nights: Peaceful Sleep (Orthodox)",
+      "days": 10,
+      "description": "Evening calm: short prayer, release the day, Jesus Prayer, stillness.",
+      "tags": ["sleep", "evening"],
+      "daily_session_ids": ["sl01","sl02","sl03","sl04","sl05","sl06","sl07","sl08","sl09","sl10"]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "bb01",
+      "title": "How to Begin Prayer (3 Steps)",
+      "description": "A simple Orthodox way to start: stand, invoke Christ, and offer a few honest words.",
+      "category": "Beginner Basics",
+      "tags": ["beginner", "how-to", "foundation"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb02",
+      "title": "The Prayer Corner Habit",
+      "description": "Build a small daily place and time for prayer without making it complicated.",
+      "category": "Beginner Basics",
+      "tags": ["beginner", "habit"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb03",
+      "title": "A Short Morning Prayer Rule",
+      "description": "A realistic morning rule for busy days: gratitude, invocation, one psalm line, and a small offering.",
+      "category": "Beginner Basics",
+      "tags": ["morning", "rule", "beginner"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "morning_rule",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb04",
+      "title": "A Short Evening Prayer Rule",
+      "description": "A gentle way to end the day: review, repentance, forgiveness, and surrender to God.",
+      "category": "Beginner Basics",
+      "tags": ["evening", "rule", "beginner"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "evening_rule",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb05",
+      "title": "When You Feel Nothing in Prayer",
+      "description": "What to do when prayer feels dry: keep it small, keep it honest, keep it steady.",
+      "category": "Beginner Basics",
+      "tags": ["dryness", "perseverance", "beginner"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb06",
+      "title": "Distraction: Returning Without Shame",
+      "description": "A practical way to return your attention to Christ again and again without self-accusation.",
+      "category": "Beginner Basics",
+      "tags": ["attention", "distraction", "beginner"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "jesus_prayer_focus",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb07",
+      "title": "A First Week of Prayer (Set a Rule)",
+      "description": "Choose a tiny daily rule you can keep, and learn how to restart when you miss a day.",
+      "category": "Beginner Basics",
+      "tags": ["habit", "rule", "beginner"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb08",
+      "title": "Standing Before God (Reverence)",
+      "description": "Learn stillness and reverence: prayer as presence before God, not performance.",
+      "category": "Beginner Basics",
+      "tags": ["reverence", "foundation"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "silence_heavy",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb09",
+      "title": "The Sign of the Cross (Meaning + Focus)",
+      "description": "Use the sign of the Cross to gather your mind and confess Christ with your body.",
+      "category": "Beginner Basics",
+      "tags": ["practice", "body", "focus"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb10",
+      "title": "Praying With Your Body",
+      "description": "A gentle introduction to posture, stillness, and attention without turning prayer into technique.",
+      "category": "Beginner Basics",
+      "tags": ["practice", "attention"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb11",
+      "title": "Praying With One Line",
+      "description": "A simple method: one short prayer, repeated slowly, with attention and humility.",
+      "category": "Beginner Basics",
+      "tags": ["simple", "repetition", "attention"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "jesus_prayer_focus",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb12",
+      "title": "Repentance as Returning Home",
+      "description": "Repentance as turning back toward Christ—small, honest, and hopeful.",
+      "category": "Beginner Basics",
+      "tags": ["repentance", "beginner", "hope"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb13",
+      "title": "Forgiving in Prayer (First Steps)",
+      "description": "Begin forgiveness in prayer: ask for mercy, release small resentments, and take one step.",
+      "category": "Beginner Basics",
+      "tags": ["forgiveness", "beginner"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb14",
+      "title": "After You Miss a Day",
+      "description": "How to restart without guilt: make a tiny rule and return immediately.",
+      "category": "Beginner Basics",
+      "tags": ["habit", "restart"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb15",
+      "title": "Prayer in a Busy House",
+      "description": "Short, realistic prayer when life is noisy: the ‘small offering’ approach.",
+      "category": "Beginner Basics",
+      "tags": ["busy", "habit", "practical"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb16",
+      "title": "Prayer in the Car (Travel Rule)",
+      "description": "A safe, short travel prayer: invocation, gratitude, and one request for mercy.",
+      "category": "Beginner Basics",
+      "tags": ["travel", "practical", "rule"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "travel_rule",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb17",
+      "title": "Prayer When You’re Ashamed",
+      "description": "Approach Christ honestly when you feel unworthy: humility without despair.",
+      "category": "Beginner Basics",
+      "tags": ["shame", "mercy", "beginner"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb18",
+      "title": "Gratitude: The First Offering",
+      "description": "A short guided prayer of gratitude that softens the heart and steadies the mind.",
+      "category": "Beginner Basics",
+      "tags": ["gratitude", "foundation"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb19",
+      "title": "Asking for Help Without Many Words",
+      "description": "Bring your need to Christ simply—no speeches, just trust and humility.",
+      "category": "Beginner Basics",
+      "tags": ["supplication", "simple"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "bb20",
+      "title": "End the Day in Peace",
+      "description": "Release the day to God: review, repentance, forgiveness, and rest.",
+      "category": "Beginner Basics",
+      "tags": ["evening", "peace", "sleep"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "evening_rule",
+      "narrator_options": ["voice_male_1"]
+    },
+
+    {
+      "id": "jp01",
+      "title": "Jesus Prayer: 3 Minutes (Simple)",
+      "description": "A short guided Jesus Prayer for beginners: slow, humble, attentive.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "beginner", "timed"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "jesus_prayer_focus",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp02",
+      "title": "Jesus Prayer: 5 Minutes (Steady)",
+      "description": "Build steadiness: return to the words with gentle attention.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "timed", "attention"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "jesus_prayer_focus",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp03",
+      "title": "Jesus Prayer: 10 Minutes (Quiet)",
+      "description": "A longer sit in stillness: invocation, repetition, silence, return.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "timed", "silence"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "silence_heavy",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp04",
+      "title": "Jesus Prayer: 15 Minutes (Watchfulness)",
+      "description": "Practice watchfulness: notice thoughts, do not follow them, return to Christ.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "watchfulness", "timed"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "watchfulness",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp05",
+      "title": "Jesus Prayer With a Counter (50)",
+      "description": "A counted practice: 50 repetitions with calm pacing and gentle guidance.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "counter", "50"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "counted_50",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp06",
+      "title": "Jesus Prayer With a Counter (100)",
+      "description": "A counted practice: 100 repetitions with quiet endurance and humility.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "counter", "100"],
+      "durations": [5, 10, 15],
+      "structure_profile": "counted_100",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp07",
+      "title": "Jesus Prayer for Anxiety",
+      "description": "Bring anxious thoughts into the light: name them, release them, return to the prayer.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "anxiety", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp08",
+      "title": "Jesus Prayer for Anger",
+      "description": "A steadying prayer when you feel hot and reactive: humility, mercy, restraint.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "anger", "self-control"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "steadying",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp09",
+      "title": "Jesus Prayer for Shame",
+      "description": "A gentle return to Christ when you feel unworthy: humility without despair.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "shame", "mercy"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp10",
+      "title": "Jesus Prayer for Distraction",
+      "description": "A practical session: learn to notice distraction and return without force.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "distraction", "attention"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "watchfulness",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp11",
+      "title": "Jesus Prayer for Temptation",
+      "description": "When temptation is strong: short prayer, watchfulness, and asking for help.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "temptation", "watchfulness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "watchfulness",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp12",
+      "title": "Jesus Prayer for Fear",
+      "description": "Stand before God with fear present: return to Christ and ask for mercy.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "fear", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp13",
+      "title": "Jesus Prayer for Grief",
+      "description": "A soft session for sorrow: short invocation, gentle tears, and hope.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "grief", "comfort"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp14",
+      "title": "Jesus Prayer for Overwhelm",
+      "description": "When everything feels too much: one prayer, one breath, one return.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "overwhelm", "simplicity"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "steadying",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp15",
+      "title": "Jesus Prayer for Resentment",
+      "description": "Bring bitterness to God: ask for mercy, soften the heart, release slowly.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "resentment", "forgiveness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp16",
+      "title": "Jesus Prayer: Humility",
+      "description": "Let the words sink in: not self-hatred, but truthful humility before God.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "humility"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp17",
+      "title": "Jesus Prayer: Gratitude",
+      "description": "Join invocation with gratitude: mercy received, mercy remembered.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "gratitude"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp18",
+      "title": "Jesus Prayer: Patience",
+      "description": "A steady practice: do not rush; remain; return.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "patience"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "steadying",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp19",
+      "title": "Jesus Prayer: Self-Control",
+      "description": "Ask for mercy in the moment you want to react; choose restraint.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "self-control"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "steadying",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp20",
+      "title": "Jesus Prayer: Inner Peace",
+      "description": "A quiet session aimed at calm attention and gentle stillness.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "peace", "stillness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "silence_heavy",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp21",
+      "title": "Jesus Prayer: Before Work",
+      "description": "Start the day with invocation and a small offering of your labor to God.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "work", "morning"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "morning_rule",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp22",
+      "title": "Jesus Prayer: After Work",
+      "description": "Release the day: lay down burdens, ask mercy, return to stillness.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "work", "evening"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "evening_rule",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp23",
+      "title": "Jesus Prayer: In Conflict",
+      "description": "Pray before you speak: ask mercy, soften the heart, seek peace.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "conflict", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp24",
+      "title": "Jesus Prayer: Forgiveness Practice",
+      "description": "A guided session that slowly releases resentment through mercy and humility.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "forgiveness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "jp25",
+      "title": "Jesus Prayer: For Sleep",
+      "description": "A gentle wind-down: slow repetition, quiet breathing, and surrender to God.",
+      "category": "Jesus Prayer",
+      "tags": ["jesus-prayer", "sleep", "calm"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+
+    {
+      "id": "ps01",
+      "title": "Psalm 50/51: A Prayer of Repentance",
+      "description": "A guided repentance session shaped by Psalm 50/51: honesty, mercy, and hope.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "repentance", "lent"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "psalm_guided",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps02",
+      "title": "Psalm 23: Trust",
+      "description": "A guided prayer of trust: God’s care, guidance, and presence.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "trust", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "psalm_guided",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps03",
+      "title": "Psalm 90/91: Protection",
+      "description": "A guided prayer for protection and courage in fear.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "protection", "fear"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "psalm_guided",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps04",
+      "title": "A Psalm for Morning",
+      "description": "Begin the day with one psalm theme: gratitude, hope, and attention.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "morning"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "morning_rule",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps05",
+      "title": "A Psalm for Evening",
+      "description": "End the day with one psalm theme: release, mercy, and rest.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "evening", "sleep"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "evening_rule",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps06",
+      "title": "A Psalm for Anxiety",
+      "description": "A guided psalm-based prayer to steady the heart and return to trust.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "anxiety", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "psalm_guided",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps07",
+      "title": "A Psalm for Anger",
+      "description": "A guided psalm prayer to cool the heart and ask for restraint.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "anger", "self-control"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "psalm_guided",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps08",
+      "title": "A Psalm for Gratitude",
+      "description": "A guided thanksgiving session shaped by psalm themes of praise.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "gratitude"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "psalm_guided",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps09",
+      "title": "A Psalm for Patience",
+      "description": "A guided prayer for endurance and calm steadiness in trials.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "patience", "endurance"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "psalm_guided",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps10",
+      "title": "A Psalm for Sorrow",
+      "description": "A gentle psalm-shaped prayer for grief: honesty, hope, and mercy.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "grief", "comfort"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps11",
+      "title": "One Psalm a Day: Day 1",
+      "description": "Start a simple daily habit: one theme, one line, one offering.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "habit"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps12",
+      "title": "One Psalm a Day: Day 2",
+      "description": "Continue the habit: attention, humility, and steady return.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "habit"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps13",
+      "title": "One Psalm a Day: Day 3",
+      "description": "Keep it small: one psalm theme and one honest request for mercy.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "habit"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps14",
+      "title": "One Psalm a Day: Day 4",
+      "description": "A steady session to build consistency without pressure.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "habit"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "ps15",
+      "title": "One Psalm a Day: Day 5",
+      "description": "Finish the first set: gratitude, hope, and stillness before God.",
+      "category": "Psalms as Prayer",
+      "tags": ["psalms", "habit"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+
+    {
+      "id": "pe01",
+      "title": "Peace When You’re Worried",
+      "description": "A guided prayer to bring worry to Christ and return to trust.",
+      "category": "Peace and Strength",
+      "tags": ["worry", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe02",
+      "title": "Courage in Fear",
+      "description": "Ask for courage without pretending: stand before God with fear present.",
+      "category": "Peace and Strength",
+      "tags": ["fear", "courage"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe03",
+      "title": "Patience in Delays",
+      "description": "A guided prayer to endure delays and remain steady without anger.",
+      "category": "Peace and Strength",
+      "tags": ["patience", "endurance"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "steadying",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe04",
+      "title": "Peace in Conflict",
+      "description": "Prepare your heart before speaking: humility, mercy, and restraint.",
+      "category": "Peace and Strength",
+      "tags": ["conflict", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe05",
+      "title": "Strength for a Hard Day",
+      "description": "A short session for endurance: keep the rule small, keep the heart open.",
+      "category": "Peace and Strength",
+      "tags": ["endurance", "hard-day"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "steadying",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe06",
+      "title": "Gratitude in Small Things",
+      "description": "A guided prayer of thanks for ordinary mercies.",
+      "category": "Peace and Strength",
+      "tags": ["gratitude", "joy"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe07",
+      "title": "When You Feel Lonely",
+      "description": "Bring loneliness into prayer: presence, mercy, and hope.",
+      "category": "Peace and Strength",
+      "tags": ["loneliness", "comfort"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe08",
+      "title": "Overwhelm: One Thing at a Time",
+      "description": "A guided prayer that simplifies: one breath, one prayer, one step.",
+      "category": "Peace and Strength",
+      "tags": ["overwhelm", "simplicity"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "steadying",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe09",
+      "title": "Peace in Your Thoughts",
+      "description": "Practice watchfulness: see thoughts, don’t follow them, return to Christ.",
+      "category": "Peace and Strength",
+      "tags": ["watchfulness", "thoughts"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "watchfulness",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe10",
+      "title": "Self-Control in the Moment",
+      "description": "A short session to pause before reacting: mercy and restraint.",
+      "category": "Peace and Strength",
+      "tags": ["self-control", "anger"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "steadying",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe11",
+      "title": "Peace for Your Family",
+      "description": "Pray for patience, kindness, and steadiness at home.",
+      "category": "Peace and Strength",
+      "tags": ["family", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe12",
+      "title": "Peace at Work",
+      "description": "A guided prayer for focus, humility, and calm during work.",
+      "category": "Peace and Strength",
+      "tags": ["work", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe13",
+      "title": "Hope When You’re Tired",
+      "description": "When you feel drained: bring the fatigue to Christ and ask for mercy.",
+      "category": "Peace and Strength",
+      "tags": ["tired", "hope"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe14",
+      "title": "Joy Without Hype",
+      "description": "A quiet Orthodox joy: gratitude, humility, and peace.",
+      "category": "Peace and Strength",
+      "tags": ["joy", "gratitude"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "pe15",
+      "title": "Stillness (Quiet Before God)",
+      "description": "A silence-heavy session: little guidance, steady return, deep quiet.",
+      "category": "Peace and Strength",
+      "tags": ["stillness", "silence"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "silence_heavy",
+      "narrator_options": ["voice_male_1"]
+    },
+
+    {
+      "id": "rh01",
+      "title": "Forgiveness: Begin With One Person",
+      "description": "A guided prayer to start forgiving: ask mercy, soften the heart, take one step.",
+      "category": "Repentance and Healing",
+      "tags": ["forgiveness", "healing"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh02",
+      "title": "Confession Prep (1): Honesty",
+      "description": "Prepare for confession by quiet honesty before God—no excuses, no despair.",
+      "category": "Repentance and Healing",
+      "tags": ["confession", "repentance"],
+      "durations": [5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh03",
+      "title": "Confession Prep (2): Contrition",
+      "description": "Ask for a softened heart and true sorrow that leads to change.",
+      "category": "Repentance and Healing",
+      "tags": ["confession", "contrition"],
+      "durations": [5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh04",
+      "title": "Confession Prep (3): Resolve",
+      "description": "A guided prayer for a small, concrete resolve and a gentle restart.",
+      "category": "Repentance and Healing",
+      "tags": ["confession", "resolve", "restart"],
+      "durations": [5, 10, 15],
+      "structure_profile": "instructional",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh05",
+      "title": "Temptation: Turning Away",
+      "description": "A practical prayer to turn away quickly: invoke Christ and change your attention.",
+      "category": "Repentance and Healing",
+      "tags": ["temptation", "watchfulness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "watchfulness",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh06",
+      "title": "Healing From Resentment",
+      "description": "Bring resentment to God and ask for mercy to soften what is hard.",
+      "category": "Repentance and Healing",
+      "tags": ["resentment", "healing", "forgiveness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh07",
+      "title": "When You Fall: Restart Today",
+      "description": "A short session for recovery: humility, mercy, and beginning again.",
+      "category": "Repentance and Healing",
+      "tags": ["restart", "repentance"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh08",
+      "title": "Shame vs. Humility",
+      "description": "Learn the difference: shame pushes away; humility returns to Christ.",
+      "category": "Repentance and Healing",
+      "tags": ["shame", "humility", "mercy"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh09",
+      "title": "Softening a Hard Heart",
+      "description": "A guided prayer asking God to soften the heart and increase compassion.",
+      "category": "Repentance and Healing",
+      "tags": ["compassion", "healing"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh10",
+      "title": "Release Control",
+      "description": "Offer control to God: surrender plans, anxieties, and demands.",
+      "category": "Repentance and Healing",
+      "tags": ["surrender", "trust"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh11",
+      "title": "Mercy for Others",
+      "description": "A guided prayer for mercy toward others: patience, kindness, and restraint.",
+      "category": "Repentance and Healing",
+      "tags": ["mercy", "relationships"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh12",
+      "title": "Mercy for Yourself (No Excuses)",
+      "description": "Ask for mercy without self-justifying: humble acceptance and hope.",
+      "category": "Repentance and Healing",
+      "tags": ["mercy", "hope"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "comfort",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh13",
+      "title": "Forgiving Yourself (Orthodox Framing)",
+      "description": "A guided session: repentance, confession, acceptance of mercy, and moving forward.",
+      "category": "Repentance and Healing",
+      "tags": ["forgiveness", "mercy", "restart"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh14",
+      "title": "Healing Envy",
+      "description": "Bring envy into the light: gratitude, humility, and mercy.",
+      "category": "Repentance and Healing",
+      "tags": ["envy", "repentance"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "rh15",
+      "title": "Healing Pride",
+      "description": "A guided prayer for humility: seeing others with mercy, not comparison.",
+      "category": "Repentance and Healing",
+      "tags": ["pride", "humility"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "standard",
+      "narrator_options": ["voice_male_1"]
+    },
+
+    {
+      "id": "fs01",
+      "title": "Great Lent: The First Step",
+      "description": "A calm entry into Lent: keep it small, keep it honest, keep it steady.",
+      "category": "Feasts and Seasons",
+      "tags": ["lent", "seasonal"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "seasonal",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "fs02",
+      "title": "Great Lent: Watchfulness",
+      "description": "A guided session on watchfulness: noticing thoughts and returning to prayer.",
+      "category": "Feasts and Seasons",
+      "tags": ["lent", "watchfulness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "watchfulness",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "fs03",
+      "title": "Great Lent: Forgiveness",
+      "description": "A Lent-centered prayer for forgiveness: soften the heart, release resentment.",
+      "category": "Feasts and Seasons",
+      "tags": ["lent", "forgiveness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "healing",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "fs04",
+      "title": "Holy Week: Stillness",
+      "description": "A quiet Holy Week session: fewer words, deeper attention, reverence.",
+      "category": "Feasts and Seasons",
+      "tags": ["holy-week", "stillness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "silence_heavy",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "fs05",
+      "title": "Holy Week: Repentance",
+      "description": "A guided prayer of repentance: honest turning back toward Christ.",
+      "category": "Feasts and Seasons",
+      "tags": ["holy-week", "repentance"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "seasonal",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "fs06",
+      "title": "Holy Week: Mercy",
+      "description": "A guided session on mercy: receiving it and giving it.",
+      "category": "Feasts and Seasons",
+      "tags": ["holy-week", "mercy"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "seasonal",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "fs07",
+      "title": "Pascha: Quiet Joy",
+      "description": "A Pascha session for steady joy: gratitude, humility, peace.",
+      "category": "Feasts and Seasons",
+      "tags": ["pascha", "joy"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "seasonal",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "fs08",
+      "title": "Bright Week: Thanksgiving",
+      "description": "A guided thanksgiving session after Pascha: receive joy with humility.",
+      "category": "Feasts and Seasons",
+      "tags": ["bright-week", "gratitude"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "seasonal",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "fs09",
+      "title": "Nativity: Humility",
+      "description": "A Nativity-themed prayer: simplicity, humility, and peace.",
+      "category": "Feasts and Seasons",
+      "tags": ["nativity", "humility"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "seasonal",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "fs10",
+      "title": "Theotokos: Trust and Refuge",
+      "description": "A guided prayer seeking refuge and trust, with a Marian Orthodox tone.",
+      "category": "Feasts and Seasons",
+      "tags": ["theotokos", "trust"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "seasonal",
+      "narrator_options": ["voice_male_1"]
+    },
+
+    {
+      "id": "sl01",
+      "title": "Sleep: Release the Day",
+      "description": "A gentle bedtime session: review the day, ask mercy, release control.",
+      "category": "Sleep",
+      "tags": ["sleep", "evening", "calm"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "sl02",
+      "title": "Sleep: Jesus Prayer Wind-Down",
+      "description": "Slow repetition to calm the mind and rest in God’s mercy.",
+      "category": "Sleep",
+      "tags": ["sleep", "jesus-prayer"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "sl03",
+      "title": "Sleep: Peace in Thoughts",
+      "description": "A watchfulness-based sleep session: notice thoughts and let them pass.",
+      "category": "Sleep",
+      "tags": ["sleep", "watchfulness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "sl04",
+      "title": "Sleep: Gratitude",
+      "description": "End with gratitude for small mercies; rest with a softened heart.",
+      "category": "Sleep",
+      "tags": ["sleep", "gratitude"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "sl05",
+      "title": "Sleep: Forgiveness",
+      "description": "A bedtime forgiveness practice: release others, ask mercy, rest.",
+      "category": "Sleep",
+      "tags": ["sleep", "forgiveness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "sl06",
+      "title": "Sleep: For Anxiety",
+      "description": "A calm bedtime session for anxious nights: short prayer, slow return.",
+      "category": "Sleep",
+      "tags": ["sleep", "anxiety", "peace"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "sl07",
+      "title": "Sleep: For Fear",
+      "description": "A soft session to meet fear with trust and mercy.",
+      "category": "Sleep",
+      "tags": ["sleep", "fear", "trust"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "sl08",
+      "title": "Sleep: Psalm-Shaped Rest",
+      "description": "A psalm-themed bedtime prayer: protection, trust, and stillness.",
+      "category": "Sleep",
+      "tags": ["sleep", "psalms", "protection"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "sl09",
+      "title": "Sleep: Surrender",
+      "description": "Offer tomorrow to God: let go of planning and rest in mercy.",
+      "category": "Sleep",
+      "tags": ["sleep", "surrender"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep",
+      "narrator_options": ["voice_male_1"]
+    },
+    {
+      "id": "sl10",
+      "title": "Sleep: Quiet Silence",
+      "description": "A silence-heavy bedtime session with minimal guidance and slow return.",
+      "category": "Sleep",
+      "tags": ["sleep", "silence", "stillness"],
+      "durations": [3, 5, 10, 15],
+      "structure_profile": "sleep_silence_heavy",
+      "narrator_options": ["voice_male_1"]
+    }
+  ],
+  "notes_for_ai_generation": {
+    "how_to_expand_to_500_sessions": [
+      "Clone each session into 2-3 variations (gentle / steady / more watchfulness) with same theme.",
+      "Create voice variants (male/female, accent variants) using same script.",
+      "Add saints-themed sessions as themes (not long quotes): humility (Mary of Egypt), peace (Seraphim of Sarov), watchfulness (Isaac the Syrian), etc.",
+      "Add commute/work mini sessions (2–4 min) for each theme.",
+      "Add seasonal sets for Nativity Fast, Dormition Fast, Apostles’ Fast, Bright Week."
+    ],
+    "optional_generated_assets": [
+      "Session script templates per structure_profile",
+      "JSON for UI shelves and filters",
+      "Plan generator rules (difficulty/length progression)"
+    ]
+  }
+}
