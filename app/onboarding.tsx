@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { View, Text, Pressable, StyleSheet, Platform, Dimensions, FlatList, Animated } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -8,32 +8,30 @@ import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
 import { usePremium } from '@/contexts/PremiumContext';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
-
 const SLIDES = [
   {
     icon: 'cross-outline' as const,
     title: 'Welcome to Molitva',
     subtitle: 'Rooted in Montenegro\u2019s Orthodox heritage \u2014 a place of stillness and prayer.',
-    gradientColors: ['#0D1117', '#141A24'] as const,
+    gradientColors: ['#0D1117', '#141A24'] as [string, string],
   },
   {
     icon: 'hands-pray' as const,
     title: 'Guided Prayer Sessions',
-    subtitle: 'Over 100 sessions rooted in the prayers of the Holy Fathers — from the Jesus Prayer to the Psalms.',
-    gradientColors: ['#0D1117', '#1A1528'] as const,
+    subtitle: 'Over 100 sessions rooted in the prayers of the Holy Fathers \u2014 from the Jesus Prayer to the Psalms.',
+    gradientColors: ['#0D1117', '#1A1528'] as [string, string],
   },
   {
     icon: 'calendar-check' as const,
     title: 'Prayer Plans & Journeys',
     subtitle: 'Build a daily rule of prayer with guided multi-day plans for every season of the Church year.',
-    gradientColors: ['#0D1117', '#1A1F28'] as const,
+    gradientColors: ['#0D1117', '#1A1F28'] as [string, string],
   },
   {
     icon: 'weather-night' as const,
     title: 'Evening & Sleep Prayers',
     subtitle: 'End each day with Compline, evening prayers, and quiet meditations to prepare for restful sleep.',
-    gradientColors: ['#070B14', '#0D1520'] as const,
+    gradientColors: ['#070B14', '#0D1520'] as [string, string],
   },
 ];
 
@@ -43,13 +41,10 @@ export default function OnboardingScreen() {
   const bottomInset = Platform.OS === 'web' ? 34 : Math.max(insets.bottom, 20);
   const { completeOnboarding } = usePremium();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const flatListRef = useRef<FlatList>(null);
-  const scrollX = useRef(new Animated.Value(0)).current;
 
   const handleNext = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     if (currentIndex < SLIDES.length - 1) {
-      flatListRef.current?.scrollToIndex({ index: currentIndex + 1 });
       setCurrentIndex(currentIndex + 1);
     } else {
       completeOnboarding();
@@ -63,26 +58,11 @@ export default function OnboardingScreen() {
     router.replace('/paywall');
   };
 
-  const renderSlide = ({ item, index }: { item: typeof SLIDES[0]; index: number }) => (
-    <LinearGradient
-      colors={[...item.gradientColors]}
-      style={[styles.slide, { width: SCREEN_WIDTH }]}
-    >
-      <View style={styles.slideContent}>
-        <View style={styles.iconContainer}>
-          <View style={styles.iconGlow} />
-          <MaterialCommunityIcons name={item.icon} size={80} color={Colors.primary} />
-        </View>
-        <Text style={styles.slideTitle}>{item.title}</Text>
-        <Text style={styles.slideSubtitle}>{item.subtitle}</Text>
-      </View>
-    </LinearGradient>
-  );
-
+  const slide = SLIDES[currentIndex];
   const isLast = currentIndex === SLIDES.length - 1;
 
   return (
-    <View style={[styles.container, { paddingTop: topInset }]}>
+    <LinearGradient colors={slide.gradientColors} style={[styles.container, { paddingTop: topInset }]}>
       <View style={styles.topBar}>
         <View style={{ width: 60 }} />
         <View style={styles.dots}>
@@ -99,21 +79,14 @@ export default function OnboardingScreen() {
         )}
       </View>
 
-      <FlatList
-        ref={flatListRef}
-        data={SLIDES}
-        renderItem={renderSlide}
-        keyExtractor={(_, i) => String(i)}
-        horizontal
-        pagingEnabled
-        showsHorizontalScrollIndicator={false}
-        scrollEnabled={false}
-        onScroll={Animated.event(
-          [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-          { useNativeDriver: false }
-        )}
-        style={styles.flatList}
-      />
+      <View style={styles.slideContent}>
+        <View style={styles.iconContainer}>
+          <View style={styles.iconGlow} />
+          <MaterialCommunityIcons name={slide.icon} size={80} color={Colors.primary} />
+        </View>
+        <Text style={styles.slideTitle}>{slide.title}</Text>
+        <Text style={styles.slideSubtitle}>{slide.subtitle}</Text>
+      </View>
 
       <View style={[styles.bottomArea, { paddingBottom: bottomInset }]}>
         <Pressable
@@ -131,14 +104,13 @@ export default function OnboardingScreen() {
           </Pressable>
         )}
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
   },
   topBar: {
     flexDirection: 'row',
@@ -146,7 +118,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 20,
     paddingVertical: 12,
-    zIndex: 10,
   },
   skipText: {
     fontFamily: 'Inter_500Medium',
@@ -169,16 +140,10 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary,
     width: 24,
   },
-  flatList: {
-    flex: 1,
-  },
-  slide: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   slideContent: {
+    flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
     paddingHorizontal: 40,
   },
   iconContainer: {

@@ -15,14 +15,8 @@ import { PlanCard } from '@/components/PlanCard';
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { lastPlayedSessionId, currentStreak, streakEnabled, totalSessionsCompleted, planProgress } = useApp();
-  const { isPremium, trialDaysRemaining, subscriptionTier, hasSeenOnboarding, isLoading } = usePremium();
+  const { isPremium, trialDaysRemaining, subscriptionTier } = usePremium();
   const topInset = Platform.OS === 'web' ? 67 : insets.top;
-
-  React.useEffect(() => {
-    if (!isLoading && !hasSeenOnboarding) {
-      router.replace('/onboarding');
-    }
-  }, [isLoading, hasSeenOnboarding]);
 
   const lastSession = lastPlayedSessionId ? getSessionById(lastPlayedSessionId) : null;
   const suggestedSession = SESSIONS[Math.floor(Math.random() * 5)];

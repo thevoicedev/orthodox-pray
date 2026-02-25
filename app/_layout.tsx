@@ -1,20 +1,30 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import { Stack, router } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { useFonts, CormorantGaramond_400Regular, CormorantGaramond_600SemiBold, CormorantGaramond_700Bold } from "@expo-google-fonts/cormorant-garamond";
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from "@expo-google-fonts/inter";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AppProvider } from "@/contexts/AppContext";
-import { PremiumProvider } from "@/contexts/PremiumContext";
+import { PremiumProvider, usePremium } from "@/contexts/PremiumContext";
 import { queryClient } from "@/lib/query-client";
 
 SplashScreen.preventAutoHideAsync();
 
 function RootLayoutNav() {
+  const { hasSeenOnboarding, isLoading } = usePremium();
+  const didRedirect = useRef(false);
+
+  useEffect(() => {
+    if (!isLoading && !hasSeenOnboarding && !didRedirect.current) {
+      didRedirect.current = true;
+      setTimeout(() => router.replace('/onboarding'), 100);
+    }
+  }, [isLoading, hasSeenOnboarding]);
+
   return (
     <Stack screenOptions={{ headerBackTitle: "Back", headerShown: false }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
