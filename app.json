@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Hesychia",
-    "slug": "hesychia",
+    "name": "Molitva",
+    "slug": "molitva",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "hesychia",
+    "scheme": "molitva",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
@@ -15,10 +15,10 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.hesychia.app"
+      "bundleIdentifier": "com.molitva.app"
     },
     "android": {
-      "package": "com.hesychia.app",
+      "package": "com.molitva.app",
       "adaptiveIcon": {
         "backgroundColor": "#0D1117",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

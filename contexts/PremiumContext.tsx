@@ -22,10 +22,10 @@ interface PremiumContextValue {
 const PremiumContext = createContext<PremiumContextValue | null>(null);
 
 const STORAGE_KEYS = {
-  SUBSCRIPTION: '@hesychia_subscription',
-  TRIAL_START: '@hesychia_trial_start',
-  ONBOARDING_SEEN: '@hesychia_onboarding_seen',
-  FREE_SESSIONS_COMPLETED: '@hesychia_free_sessions_done',
+  SUBSCRIPTION: '@molitva_subscription',
+  TRIAL_START: '@molitva_trial_start',
+  ONBOARDING_SEEN: '@molitva_onboarding_seen',
+  FREE_SESSIONS_COMPLETED: '@molitva_free_sessions_done',
 };
 
 const TRIAL_DAYS = 7;

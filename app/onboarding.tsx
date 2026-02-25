@@ -13,8 +13,8 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const SLIDES = [
   {
     icon: 'cross-outline' as const,
-    title: 'Welcome to Hesychia',
-    subtitle: 'A place of stillness and prayer in the Orthodox Christian tradition.',
+    title: 'Welcome to Molitva',
+    subtitle: 'Rooted in Montenegro\u2019s Orthodox heritage \u2014 a place of stillness and prayer.',
     gradientColors: ['#0D1117', '#141A24'] as const,
   },
   {

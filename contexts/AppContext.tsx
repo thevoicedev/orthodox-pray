@@ -36,16 +36,16 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 const STORAGE_KEYS = {
-  FAVORITES: '@orthodox_favorites',
-  STREAK_ENABLED: '@orthodox_streak_enabled',
-  CURRENT_STREAK: '@orthodox_current_streak',
-  LAST_PRAYED: '@orthodox_last_prayed',
-  PLAN_PROGRESS: '@orthodox_plan_progress',
-  HEALTH_NAMES: '@orthodox_health_names',
-  REPOSE_NAMES: '@orthodox_repose_names',
-  LAST_SESSION: '@orthodox_last_session',
-  LAST_DURATION: '@orthodox_last_duration',
-  TOTAL_COMPLETED: '@orthodox_total_completed',
+  FAVORITES: '@molitva_favorites',
+  STREAK_ENABLED: '@molitva_streak_enabled',
+  CURRENT_STREAK: '@molitva_current_streak',
+  LAST_PRAYED: '@molitva_last_prayed',
+  PLAN_PROGRESS: '@molitva_plan_progress',
+  HEALTH_NAMES: '@molitva_health_names',
+  REPOSE_NAMES: '@molitva_repose_names',
+  LAST_SESSION: '@molitva_last_session',
+  LAST_DURATION: '@molitva_last_duration',
+  TOTAL_COMPLETED: '@molitva_total_completed',
 };
 
 export function AppProvider({ children }: { children: ReactNode }) {
