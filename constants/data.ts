@@ -6,6 +6,7 @@ export interface Session {
   tags: string[];
   durations: number[];
   structure_profile: string;
+  premium?: boolean;
 }
 
 export interface Plan {
@@ -15,6 +16,21 @@ export interface Plan {
   description: string;
   tags: string[];
   daily_session_ids: string[];
+  premium?: boolean;
+}
+
+const FREE_SESSION_IDS = new Set([
+  'bb01', 'bb02', 'bb03', 'bb04', 'bb05',
+  'jp01', 'jp02', 'jp07',
+  'ps01', 'ps02',
+  'sl01', 'sl02',
+  'ps16', 'ps17',
+  'rh01',
+  'fs01',
+]);
+
+export function isSessionFree(id: string): boolean {
+  return FREE_SESSION_IDS.has(id);
 }
 
 export interface Category {
@@ -30,7 +46,7 @@ export const CATEGORIES: Category[] = [
   { id: 'beginner', name: 'Beginner Basics', icon: 'candle', iconFamily: 'MaterialCommunityIcons', color: '#C9A84C', sessionCount: 20 },
   { id: 'jesus-prayer', name: 'Jesus Prayer', icon: 'hands-pray', iconFamily: 'MaterialCommunityIcons', color: '#7C6AC4', sessionCount: 25 },
   { id: 'psalms', name: 'Psalms as Prayer', icon: 'book-open-variant', iconFamily: 'MaterialCommunityIcons', color: '#4A6FA5', sessionCount: 15 },
-  { id: 'peace', name: 'Peace & Strength', icon: 'dove', iconFamily: 'MaterialCommunityIcons', color: '#3FB950', sessionCount: 15 },
+  { id: 'peace', name: 'Peace & Strength', icon: 'peace', iconFamily: 'MaterialCommunityIcons', color: '#3FB950', sessionCount: 15 },
   { id: 'repentance', name: 'Repentance & Healing', icon: 'heart-pulse', iconFamily: 'MaterialCommunityIcons', color: '#E06C75', sessionCount: 15 },
   { id: 'feasts', name: 'Feasts & Seasons', icon: 'church', iconFamily: 'MaterialCommunityIcons', color: '#D29922', sessionCount: 10 },
 ];
@@ -161,7 +177,8 @@ export const PLANS: Plan[] = [
     days: 7,
     description: "A gentle first week: short morning and evening, plus simple guidance for attention and consistency.",
     tags: ["beginner", "habit"],
-    daily_session_ids: ["bb01", "bb02", "bb03", "bb04", "bb05", "bb06", "bb07"]
+    daily_session_ids: ["bb01", "bb02", "bb03", "bb04", "bb05", "bb06", "bb07"],
+    premium: false
   },
   {
     id: "plan_jesus_30",
@@ -173,7 +190,8 @@ export const PLANS: Plan[] = [
       "jp01","jp02","jp03","jp04","jp05","jp06","jp07","jp08","jp09","jp10",
       "jp11","jp12","jp13","jp14","jp15","jp16","jp17","jp18","jp19","jp20",
       "jp21","jp22","jp23","jp24","jp25","jp01","jp02","jp03","jp04","jp05"
-    ]
+    ],
+    premium: true
   },
   {
     id: "plan_lent_21",
@@ -186,7 +204,8 @@ export const PLANS: Plan[] = [
       "ps01","ps02","ps03","ps04","ps05","ps06",
       "jp11","jp12","jp13","jp14","jp15",
       "bb12","bb13","bb14"
-    ]
+    ],
+    premium: true
   },
   {
     id: "plan_sleep_10",
@@ -194,7 +213,8 @@ export const PLANS: Plan[] = [
     days: 10,
     description: "Evening calm: short prayer, release the day, Jesus Prayer, stillness.",
     tags: ["sleep", "evening"],
-    daily_session_ids: ["sl01","sl02","sl03","sl04","sl05","sl06","sl07","sl08","sl09","sl10"]
+    daily_session_ids: ["sl01","sl02","sl03","sl04","sl05","sl06","sl07","sl08","sl09","sl10"],
+    premium: true
   }
 ];
 

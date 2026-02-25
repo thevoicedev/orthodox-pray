@@ -6,8 +6,9 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
-import { getSessionById, SESSION_STEPS } from '@/constants/data';
+import { getSessionById, SESSION_STEPS, isSessionFree } from '@/constants/data';
 import { useApp } from '@/contexts/AppContext';
+import { usePremium } from '@/contexts/PremiumContext';
 
 export default function SessionDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -15,7 +16,11 @@ export default function SessionDetailScreen() {
   const topInset = Platform.OS === 'web' ? 67 : insets.top;
   const session = getSessionById(id);
   const { isFavorite, toggleFavorite } = useApp();
+  const { isPremium } = usePremium();
   const [selectedDuration, setSelectedDuration] = useState(session?.durations[1] || 5);
+
+  const isFree = session ? isSessionFree(session.id) : false;
+  const locked = !isFree && !isPremium;
 
   if (!session) {
     return (
@@ -29,7 +34,11 @@ export default function SessionDetailScreen() {
 
   const handleStart = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    router.push({ pathname: '/player/[id]', params: { id: session.id, duration: String(selectedDuration) } });
+    if (locked) {
+      router.push('/paywall');
+    } else {
+      router.push({ pathname: '/player/[id]', params: { id: session.id, duration: String(selectedDuration) } });
+    }
   };
 
   return (
@@ -56,7 +65,15 @@ export default function SessionDetailScreen() {
           </LinearGradient>
         </View>
 
-        <Text style={styles.category}>{session.category}</Text>
+        <View style={styles.categoryRow}>
+          <Text style={styles.category}>{session.category}</Text>
+          {!isFree && (
+            <View style={styles.proBadge}>
+              <MaterialCommunityIcons name="crown" size={10} color={Colors.primary} />
+              <Text style={styles.proBadgeText}>PRO</Text>
+            </View>
+          )}
+        </View>
         <Text style={styles.title}>{session.title}</Text>
         <Text style={styles.description}>{session.description}</Text>
 
@@ -104,9 +121,18 @@ export default function SessionDetailScreen() {
       </ScrollView>
 
       <View style={[styles.bottomBar, { paddingBottom: Platform.OS === 'web' ? 34 : Math.max(insets.bottom, 16) }]}>
-        <Pressable onPress={handleStart} style={({ pressed }) => [styles.startButton, { opacity: pressed ? 0.9 : 1 }]}>
-          <Ionicons name="play" size={22} color={Colors.background} />
-          <Text style={styles.startButtonText}>Begin Prayer ({selectedDuration} min)</Text>
+        <Pressable onPress={handleStart} style={({ pressed }) => [styles.startButton, locked && styles.startButtonLocked, { opacity: pressed ? 0.9 : 1 }]}>
+          {locked ? (
+            <>
+              <MaterialCommunityIcons name="lock" size={20} color={Colors.background} />
+              <Text style={styles.startButtonText}>Unlock with Premium</Text>
+            </>
+          ) : (
+            <>
+              <Ionicons name="play" size={22} color={Colors.background} />
+              <Text style={styles.startButtonText}>Begin Prayer ({selectedDuration} min)</Text>
+            </>
+          )}
         </Pressable>
       </View>
     </View>
@@ -142,6 +168,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
   },
+  categoryRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginBottom: 6,
+  },
   category: {
     fontFamily: 'Inter_500Medium',
     fontSize: 12,
@@ -149,7 +182,21 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1.5,
     textAlign: 'center',
-    marginBottom: 6,
+  },
+  proBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: Colors.accentSoft,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 6,
+  },
+  proBadgeText: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 9,
+    color: Colors.primary,
+    letterSpacing: 0.5,
   },
   title: {
     fontFamily: 'CormorantGaramond_700Bold',
@@ -279,6 +326,9 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingVertical: 16,
     gap: 8,
+  },
+  startButtonLocked: {
+    backgroundColor: Colors.primary + 'CC',
   },
   startButtonText: {
     fontFamily: 'Inter_700Bold',

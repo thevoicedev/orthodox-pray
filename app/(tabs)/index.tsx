@@ -8,12 +8,14 @@ import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
 import { SESSIONS, PLANS, CATEGORIES, getSessionById } from '@/constants/data';
 import { useApp } from '@/contexts/AppContext';
+import { usePremium } from '@/contexts/PremiumContext';
 import { SessionCard } from '@/components/SessionCard';
 import { PlanCard } from '@/components/PlanCard';
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { lastPlayedSessionId, currentStreak, streakEnabled, totalSessionsCompleted, planProgress } = useApp();
+  const { isPremium, trialDaysRemaining, subscriptionTier } = usePremium();
   const topInset = Platform.OS === 'web' ? 67 : insets.top;
 
   const lastSession = lastPlayedSessionId ? getSessionById(lastPlayedSessionId) : null;
@@ -63,6 +65,32 @@ export default function HomeScreen() {
             </View>
           </LinearGradient>
         </Pressable>
+
+        {!isPremium && subscriptionTier === 'free' && (
+          <Pressable
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              router.push('/paywall');
+            }}
+            style={({ pressed }) => [{ opacity: pressed ? 0.9 : 1 }]}
+          >
+            <LinearGradient
+              colors={['#2A1F0A', '#1A1510']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.premiumBanner}
+            >
+              <View style={styles.premiumBannerLeft}>
+                <MaterialCommunityIcons name="crown" size={22} color={Colors.primary} />
+                <View>
+                  <Text style={styles.premiumBannerTitle}>Unlock Premium</Text>
+                  <Text style={styles.premiumBannerSub}>Full access to 100+ guided sessions</Text>
+                </View>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={Colors.primary} />
+            </LinearGradient>
+          </Pressable>
+        )}
 
         {lastSession && (
           <View style={styles.section}>
@@ -250,5 +278,32 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_400Regular',
     fontSize: 12,
     color: Colors.textMuted,
+  },
+  premiumBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 24,
+    borderWidth: 1,
+    borderColor: Colors.primary + '30',
+  },
+  premiumBannerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    flex: 1,
+  },
+  premiumBannerTitle: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 15,
+    color: Colors.primary,
+  },
+  premiumBannerSub: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginTop: 1,
   },
 });

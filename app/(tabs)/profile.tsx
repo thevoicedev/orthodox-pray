@@ -5,6 +5,8 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
 import { useApp } from '@/contexts/AppContext';
+import { usePremium } from '@/contexts/PremiumContext';
+import { router } from 'expo-router';
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
@@ -13,6 +15,7 @@ export default function ProfileScreen() {
     streakEnabled, toggleStreak, currentStreak, totalSessionsCompleted,
     healthNames, reposeNames, addHealthName, removeHealthName, addReposeName, removeReposeName, favorites,
   } = useApp();
+  const { isPremium, subscriptionTier, trialDaysRemaining, cancelSubscription } = usePremium();
   const [newHealthName, setNewHealthName] = useState('');
   const [newReposeName, setNewReposeName] = useState('');
 
@@ -58,6 +61,56 @@ export default function ProfileScreen() {
             <Text style={styles.statNumber}>{favorites.length}</Text>
             <Text style={styles.statLabel}>Favorites</Text>
           </View>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Subscription</Text>
+          {isPremium ? (
+            <View style={styles.subscriptionCard}>
+              <View style={styles.subscriptionHeader}>
+                <MaterialCommunityIcons name="crown" size={22} color={Colors.primary} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.subscriptionTitle}>Hesychia Premium</Text>
+                  <Text style={styles.subscriptionDesc}>
+                    {subscriptionTier === 'trial'
+                      ? `Trial \u2022 ${trialDaysRemaining} days remaining`
+                      : subscriptionTier === 'monthly'
+                        ? 'Monthly \u2022 $7.99/month'
+                        : 'Yearly \u2022 $49.99/year'}
+                  </Text>
+                </View>
+              </View>
+              {subscriptionTier !== 'free' && (
+                <Pressable
+                  onPress={() => {
+                    Alert.alert(
+                      'Cancel Subscription',
+                      'Are you sure you want to cancel? You will lose access to premium content.',
+                      [
+                        { text: 'Keep', style: 'cancel' },
+                        { text: 'Cancel', style: 'destructive', onPress: cancelSubscription },
+                      ]
+                    );
+                  }}
+                  style={styles.cancelBtn}
+                >
+                  <Text style={styles.cancelBtnText}>Cancel Subscription</Text>
+                </Pressable>
+              )}
+            </View>
+          ) : (
+            <Pressable
+              onPress={() => router.push('/paywall')}
+              style={styles.upgradeBanner}
+            >
+              <MaterialCommunityIcons name="crown" size={20} color={Colors.primary} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.upgradeTitle}>Upgrade to Premium</Text>
+                <Text style={styles.upgradeDesc}>Access all 100+ sessions and plans</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={Colors.primary} />
+            </Pressable>
+          )}
         </View>
 
         <View style={styles.section}>
@@ -308,5 +361,60 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.textMuted,
     fontStyle: 'italic',
+  },
+  subscriptionCard: {
+    backgroundColor: Colors.card,
+    borderRadius: 14,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: Colors.primary + '30',
+  },
+  subscriptionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  subscriptionTitle: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 16,
+    color: Colors.primary,
+  },
+  subscriptionDesc: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 13,
+    color: Colors.textSecondary,
+    marginTop: 2,
+  },
+  cancelBtn: {
+    marginTop: 14,
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  cancelBtnText: {
+    fontFamily: 'Inter_500Medium',
+    fontSize: 13,
+    color: Colors.textMuted,
+    textDecorationLine: 'underline',
+  },
+  upgradeBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: Colors.card,
+    borderRadius: 14,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: Colors.primary + '30',
+  },
+  upgradeTitle: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 15,
+    color: Colors.primary,
+  },
+  upgradeDesc: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginTop: 1,
   },
 });
