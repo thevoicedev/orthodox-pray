@@ -170,6 +170,15 @@ function configureExpoAndLanding(app: express.Application) {
   const landingPageTemplate = fs.readFileSync(templatePath, "utf-8");
   const appName = getAppName();
 
+  const webDistPath = path.resolve(process.cwd(), "dist");
+  const hasWebBuild = fs.existsSync(path.join(webDistPath, "index.html"));
+  const isProduction = process.env.NODE_ENV === "production";
+
+  if (hasWebBuild && isProduction) {
+    log("Serving Expo web build from dist/");
+    app.use(express.static(webDistPath));
+  }
+
   log("Serving static Expo files with dynamic manifest routing");
 
   app.use((req: Request, res: Response, next: NextFunction) => {
@@ -186,6 +195,10 @@ function configureExpoAndLanding(app: express.Application) {
       return serveExpoManifest(platform, res);
     }
 
+    if (req.path === "/" && hasWebBuild && isProduction) {
+      return res.sendFile(path.join(webDistPath, "index.html"));
+    }
+
     if (req.path === "/") {
       return serveLandingPage({
         req,
@@ -200,6 +213,14 @@ function configureExpoAndLanding(app: express.Application) {
 
   app.use("/assets", express.static(path.resolve(process.cwd(), "assets")));
   app.use(express.static(path.resolve(process.cwd(), "static-build")));
+
+  if (hasWebBuild && isProduction) {
+    app.use((req: Request, res: Response, next: NextFunction) => {
+      if (req.path.startsWith("/api")) return next();
+      if (req.method !== "GET") return next();
+      res.sendFile(path.join(webDistPath, "index.html"));
+    });
+  }
 
   log("Expo routing: Checking expo-platform header on / and /manifest");
 }
