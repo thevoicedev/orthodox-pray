@@ -1,7 +1,7 @@
-# Molitva - Orthodox Christian Prayer App
+# Orthodox Prayer App
 
 ## Overview
-A Hallow-like mobile prayer app rooted in Montenegro's Orthodox heritage. "Molitva" means "Prayer" in Montenegrin. Guided audio prayer sessions with plans, sleep content, and name commemorations. Uses Hallow-style monetization patterns.
+A Hallow-like mobile prayer app rooted in Montenegro's Orthodox heritage. Guided audio prayer sessions with plans, sleep content, and name commemorations. Uses Hallow-style monetization patterns.
 
 ## Architecture
 - **Frontend**: Expo React Native with file-based routing (Expo Router)

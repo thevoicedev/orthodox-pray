@@ -114,7 +114,7 @@ export default function PaywallScreen() {
               <MaterialCommunityIcons name="cross-outline" size={52} color={Colors.primary} />
             </LinearGradient>
           </View>
-          <Text style={styles.heroTitle}>Molitva Premium</Text>
+          <Text style={styles.heroTitle}>Orthodox Prayer App Premium</Text>
           <Text style={styles.heroSubtitle}>
             Deepen your life of prayer with the full treasury of Orthodox prayer sessions.
           </Text>

@@ -11,7 +11,7 @@ import { usePremium } from '@/contexts/PremiumContext';
 const SLIDES = [
   {
     icon: 'cross-outline' as const,
-    title: 'Welcome to Molitva',
+    title: 'Welcome to Orthodox Prayer App',
     subtitle: 'Rooted in Montenegro\u2019s Orthodox heritage \u2014 a place of stillness and prayer.',
     gradientColors: ['#0D1117', '#141A24'] as [string, string],
   },

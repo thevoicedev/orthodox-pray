@@ -70,7 +70,7 @@ export default function ProfileScreen() {
               <View style={styles.subscriptionHeader}>
                 <MaterialCommunityIcons name="crown" size={22} color={Colors.primary} />
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.subscriptionTitle}>Molitva Premium</Text>
+                  <Text style={styles.subscriptionTitle}>Orthodox Prayer App Premium</Text>
                   <Text style={styles.subscriptionDesc}>
                     {subscriptionTier === 'trial'
                       ? `Trial \u2022 ${trialDaysRemaining} days remaining`
