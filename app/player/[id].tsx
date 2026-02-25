@@ -6,8 +6,9 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
-import { getSessionById, SESSION_STEPS } from '@/constants/data';
+import { getSessionById, SESSION_STEPS, isSessionFree } from '@/constants/data';
 import { useApp } from '@/contexts/AppContext';
+import { usePremium } from '@/contexts/PremiumContext';
 
 export default function PlayerScreen() {
   const { id, duration } = useLocalSearchParams<{ id: string; duration: string }>();
@@ -15,6 +16,7 @@ export default function PlayerScreen() {
   const topInset = Platform.OS === 'web' ? 67 : insets.top;
   const session = getSessionById(id);
   const { recordPrayer } = useApp();
+  const { isPremium, incrementSessionCompleted, shouldShowPostSessionPaywall } = usePremium();
   const totalSeconds = (parseInt(duration || '5', 10)) * 60;
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -66,7 +68,12 @@ export default function PlayerScreen() {
             if (intervalRef.current) clearInterval(intervalRef.current);
             setIsPlaying(false);
             setCompleted(true);
-            if (session) recordPrayer(session.id);
+            if (session) {
+              recordPrayer(session.id);
+              if (!isPremium && isSessionFree(session.id)) {
+                incrementSessionCompleted();
+              }
+            }
             Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
             return totalSeconds;
           }
@@ -110,6 +117,24 @@ export default function PlayerScreen() {
             Through the prayers of our Holy Fathers, Lord Jesus Christ our God, have mercy on us.
           </Text>
           <Text style={styles.completedDuration}>{duration} minutes</Text>
+
+          {shouldShowPostSessionPaywall && (
+            <View style={styles.postSessionUpsell}>
+              <MaterialCommunityIcons name="crown" size={20} color={Colors.primary} />
+              <Text style={styles.upsellText}>Unlock 100+ more guided prayers</Text>
+              <Pressable
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  router.back();
+                  setTimeout(() => router.push('/paywall'), 300);
+                }}
+                style={({ pressed }) => [styles.upsellButton, { opacity: pressed ? 0.9 : 1 }]}
+              >
+                <Text style={styles.upsellButtonText}>Try 7 Days Free</Text>
+              </Pressable>
+            </View>
+          )}
+
           <Pressable onPress={handleClose} style={({ pressed }) => [styles.doneButton, { opacity: pressed ? 0.9 : 1 }]}>
             <Text style={styles.doneButtonText}>Amen</Text>
           </Pressable>
@@ -347,6 +372,35 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.textMuted,
     marginBottom: 32,
+  },
+  postSessionUpsell: {
+    alignItems: 'center',
+    backgroundColor: Colors.card,
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 24,
+    borderWidth: 1,
+    borderColor: Colors.primary + '25',
+    width: '100%',
+    gap: 10,
+  },
+  upsellText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 15,
+    color: Colors.text,
+    textAlign: 'center',
+  },
+  upsellButton: {
+    backgroundColor: Colors.primary,
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 32,
+    marginTop: 4,
+  },
+  upsellButtonText: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 15,
+    color: Colors.background,
   },
   doneButton: {
     backgroundColor: Colors.primary,

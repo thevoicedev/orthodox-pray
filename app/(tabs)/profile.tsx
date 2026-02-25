@@ -80,6 +80,14 @@ export default function ProfileScreen() {
                   </Text>
                 </View>
               </View>
+              {subscriptionTier === 'trial' && (
+                <Pressable
+                  onPress={() => router.push('/paywall')}
+                  style={({ pressed }) => [styles.convertBtn, { opacity: pressed ? 0.9 : 1 }]}
+                >
+                  <Text style={styles.convertBtnText}>Subscribe Now</Text>
+                </Pressable>
+              )}
               {subscriptionTier !== 'free' && (
                 <Pressable
                   onPress={() => {
@@ -385,8 +393,20 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     marginTop: 2,
   },
-  cancelBtn: {
+  convertBtn: {
     marginTop: 14,
+    backgroundColor: Colors.primary,
+    borderRadius: 10,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  convertBtnText: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 14,
+    color: Colors.background,
+  },
+  cancelBtn: {
+    marginTop: 10,
     paddingVertical: 8,
     alignItems: 'center',
   },

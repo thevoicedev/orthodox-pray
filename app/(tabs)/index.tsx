@@ -15,8 +15,14 @@ import { PlanCard } from '@/components/PlanCard';
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { lastPlayedSessionId, currentStreak, streakEnabled, totalSessionsCompleted, planProgress } = useApp();
-  const { isPremium, trialDaysRemaining, subscriptionTier } = usePremium();
+  const { isPremium, trialDaysRemaining, subscriptionTier, hasSeenOnboarding, isLoading } = usePremium();
   const topInset = Platform.OS === 'web' ? 67 : insets.top;
+
+  React.useEffect(() => {
+    if (!isLoading && !hasSeenOnboarding) {
+      router.replace('/onboarding');
+    }
+  }, [isLoading, hasSeenOnboarding]);
 
   const lastSession = lastPlayedSessionId ? getSessionById(lastPlayedSessionId) : null;
   const suggestedSession = SESSIONS[Math.floor(Math.random() * 5)];
@@ -83,12 +89,30 @@ export default function HomeScreen() {
               <View style={styles.premiumBannerLeft}>
                 <MaterialCommunityIcons name="crown" size={22} color={Colors.primary} />
                 <View>
-                  <Text style={styles.premiumBannerTitle}>Unlock Premium</Text>
-                  <Text style={styles.premiumBannerSub}>Full access to 100+ guided sessions</Text>
+                  <Text style={styles.premiumBannerTitle}>Try Premium Free</Text>
+                  <Text style={styles.premiumBannerSub}>7 days free, then $49.99/year</Text>
                 </View>
               </View>
               <Ionicons name="chevron-forward" size={18} color={Colors.primary} />
             </LinearGradient>
+          </Pressable>
+        )}
+
+        {subscriptionTier === 'trial' && trialDaysRemaining > 0 && (
+          <Pressable
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              router.push('/paywall');
+            }}
+            style={({ pressed }) => [{ opacity: pressed ? 0.9 : 1 }]}
+          >
+            <View style={styles.trialBanner}>
+              <MaterialCommunityIcons name="clock-outline" size={18} color={Colors.primary} />
+              <Text style={styles.trialBannerText}>
+                Trial: {trialDaysRemaining} {trialDaysRemaining === 1 ? 'day' : 'days'} remaining
+              </Text>
+              <Text style={styles.trialBannerAction}>Subscribe</Text>
+            </View>
           </Pressable>
         )}
 
@@ -305,5 +329,28 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: Colors.textSecondary,
     marginTop: 1,
+  },
+  trialBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: Colors.accentSoft,
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    marginBottom: 24,
+    borderWidth: 1,
+    borderColor: Colors.primary + '25',
+  },
+  trialBannerText: {
+    fontFamily: 'Inter_500Medium',
+    fontSize: 13,
+    color: Colors.primary,
+    flex: 1,
+  },
+  trialBannerAction: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 13,
+    color: Colors.primary,
   },
 });
